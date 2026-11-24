@@ -41,8 +41,9 @@ Tmux installs TPM through its existing startup configuration.
 ## Automatic Teams recording
 
 `teams-meeting-autorecord.service` records calls in Teams for Linux's selected
-account using its local D-Bus call status. After linking the dotfiles, restart
-Teams once, then enable the watcher:
+account using its local D-Bus call status. Set `dbusControl.enabled` to `true`
+in your local `~/.config/teams-for-linux/config.json`, restart Teams, then
+enable the watcher:
 
 ```sh
 systemctl --user enable --now teams-meeting-autorecord.service
