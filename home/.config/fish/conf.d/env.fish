@@ -27,7 +27,6 @@ else if set -q XDG_RUNTIME_DIR; and test -S "$XDG_RUNTIME_DIR/ssh-agent.socket"
     set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
 end
 # Keep already-running tmux servers pointed at the current SSH agent.
-# This prevents `tv ssh` sessions from asking for an SSH key passphrase again.
 if status is-interactive; and command -q tmux
     if set -q SSH_AUTH_SOCK
         tmux set-environment -g SSH_AUTH_SOCK "$SSH_AUTH_SOCK" >/dev/null 2>&1
