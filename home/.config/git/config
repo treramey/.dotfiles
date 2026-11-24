@@ -57,3 +57,5 @@
 
 [includeIf "gitdir:~/Code/work/"]
 	path = "~/.config/git/work_config"
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers

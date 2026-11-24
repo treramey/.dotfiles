@@ -45,8 +45,8 @@ gui:
       - red
     defaultFgColor:
       - default
-  authorColors:
-    "*": cyan
+    authorColors:
+      "*": cyan
   nerdFontsVersion: "3"
   switchTabsWithPanelJumpKeys: true
 os:
