@@ -1,7 +1,6 @@
 #!/bin/bash
 
 export MISE_MINIMUM_RELEASE_AGE=0
-mise use -g --quiet "codex" || exit 1
 
 # Omarchy's usage collector still uses Codex's former `untrusted` approval
 # policy. Codex 0.149 replaced it with `never`; translate only that legacy
@@ -13,4 +12,13 @@ for ((i = 0; i + 1 < ${#args[@]}; i++)); do
   fi
 done
 
+# Omarchy's background usage probe has an 8-second initialize deadline.
+# Start an installed app-server offline, without waiting for tool updates.
+if (( ${#args[@]} )) && [[ ${args[-1]} == "app-server" ]]; then
+  if codex_binary=$(MISE_OFFLINE=1 mise which codex 2>/dev/null) && [[ -x $codex_binary ]]; then
+    exec "$codex_binary" "${args[@]}"
+  fi
+fi
+
+mise use -g --quiet "codex" || exit 1
 exec mise x "codex" -- "codex" "${args[@]}"
