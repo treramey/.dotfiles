@@ -8,7 +8,6 @@ isolated = true
 
 [tools]
 bun = "1.4.4"
-"cargo:plannotator-tui" = "0.10.0"
 "dotnet" = "latest"
 go = "1.27.4"
 gum = "2.0.2"
