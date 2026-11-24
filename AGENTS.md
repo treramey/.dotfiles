@@ -2,6 +2,9 @@ This repository owns Omarchy-only dotfiles. Do not add macOS configuration,
 Homebrew setup, or Windows provisioning. Windows and Ubuntu WSL belong in
 `https://github.com/treramey/dots-windows`.
 
+- Use [dmmulroy/.dotfiles](https://github.com/dmmulroy/.dotfiles) as the
+  reference for file placement and `dot` CLI organization. Adapt its patterns
+  to Omarchy rather than copying its cross-platform provisioning.
 - Keep application configs plain. Do not add template or override layers.
 - Edit source under `home/`. GNU Stow links it into `$HOME` without copying.
 - Neovim, Pi, and shared agent skills are whole-directory live links.
