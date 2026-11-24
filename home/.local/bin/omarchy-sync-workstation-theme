@@ -5,12 +5,11 @@ host="${1:-WORKSTATION}"
 case "$host" in WORKSTATION|omaterm) ;; *) echo 'Expected WORKSTATION or omaterm' >&2; exit 2 ;; esac
 current="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current"
 ssh_opts=(-o ClearAllForwardings=yes -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=2)
-ssh "${ssh_opts[@]}" "$host" 'mkdir -p ~/.local/state/omarchy/current/theme ~/.pi/agent/themes ~/.cache'
-scp "${ssh_opts[@]}" "$current/theme/neovim.lua" "$host":.local/state/omarchy/current/theme/neovim.lua
+ssh "${ssh_opts[@]}" "$host" 'mkdir -p ~/.local/state/omarchy/current/theme ~/.pi/agent/themes'
+scp "${ssh_opts[@]}" "$current/theme/neovim.lua" "$host":.local/state/omarchy/current/theme/neovim.lua.next
 scp "${ssh_opts[@]}" "$current/theme/pi.json" "$host":.pi/agent/themes/omarchy-system.json
-# Write the watched name last, after the matching Neovim spec is available.
-ssh "${ssh_opts[@]}" "$host" 'cat > ~/.local/state/omarchy/current/theme.name' < "$current/theme.name"
-if [[ "$host" == omaterm ]]; then
-  ssh "${ssh_opts[@]}" "$host" 'cat > ~/.cache/nvim-theme-trigger' < "$current/theme.name"
-fi
+# Publish the matching light/dark marker, complete spec and name together.
+mode='rm -f theme/light.mode'
+[[ ! -f "$current/theme/light.mode" ]] || mode='touch theme/light.mode'
+ssh "${ssh_opts[@]}" "$host" "cd ~/.local/state/omarchy/current && $mode && mv theme/neovim.lua.next theme/neovim.lua && cat > theme.name" < "$current/theme.name"
 echo "Omarchy palettes synced to $host."
