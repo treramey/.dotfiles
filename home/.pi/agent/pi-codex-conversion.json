@@ -1,6 +1,5 @@
 {
   "executionMode": "notebook",
-  "voiceFeaturesOnly": false,
   "prompt": {
     "heavySystemPromptOverwrite": false,
     "currentTimeReminderMinutes": 0
@@ -14,8 +13,6 @@
     "webRun": false,
     "imageGeneration": false,
     "viewImageFallback": false,
-    "applyPatchOnly": false,
-    "viewImageOnly": false,
     "webRunOnly": false,
     "imageGenerationOnly": false,
     "autoReasoning": false
@@ -23,34 +20,45 @@
   "ui": {
     "statusLine": true,
     "toolRenaming": true,
-    "compactTools": "on",
-    "codeModeDetails": false,
     "backgroundShellWidget": true,
     "backgroundShellToggleShortcut": "alt+w",
     "backgroundShellPrevShortcut": "alt+q",
     "backgroundShellNextShortcut": "alt+e",
-    "backgroundShellCloseShortcut": "alt+r"
+    "backgroundShellCloseShortcut": "alt+r",
+    "noteSaveMarkers": false,
+    "toolDetails": "compact",
+    "compactTools": "on",
+    "codeModeDetails": false
   },
   "compaction": {
-    "responsesCompaction": true,
     "v2UserMessageRetention": 64,
-    "contextManagement": "off",
-    "hybridCompaction": false,
-    "portableSummary": false
+    "continuity": "compaction",
+    "historyStorage": "local",
+    "notesTreeHandoff": true,
+    "shareSubagentContext": false,
+    "idleNotesRollover": false,
+    "method": "v2"
   },
   "notebook": {
     "maxHeapMiB": 4096,
     "plainCommandOutput": false
   },
   "openai": {
-    "fast": false,
+    "fast": {
+      "astra": false,
+      "sol": true,
+      "terra": true,
+      "luna": false,
+      "other": false
+    },
     "verbosity": "low",
     "lunaCacheKeepaliveMinutes": 0,
     "proxyResponsesLite": false,
     "forceCachedWebSockets": true,
     "cacheDiagnostics": "status",
-    "harnessIdentifierHeader": false,
-    "webSearchModel": "gpt-5.6-luna"
+    "webSearchModel": "gpt-6-luna",
+    "daybreak": false,
+    "lunaCacheKeepaliveIntervalMinutes": 2.5
   },
   "voice": {
     "v3Voice": "cove",
@@ -64,6 +72,15 @@
     "serverShortcut": "ctrl+shift+alt+g",
     "dictationShortcutMode": "push",
     "contextReasoning": "high",
-    "refreshRealtimeAfterCompaction": false
-  }
+    "refreshRealtimeAfterCompaction": false,
+    "model": "codex-live-1.1",
+    "apiProvider": "openai",
+    "realtimeVoice": "marin",
+    "realtimeAlternateVoice": "cedar",
+    "webSearch": false,
+    "v3AlternateVoice": "ember",
+    "taskDelegationModel": "openai-codex/gpt-6-luna",
+    "taskDelegationReasoning": "low"
+  },
+  "settingsVersion": 1
 }
