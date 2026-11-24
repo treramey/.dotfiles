@@ -36,5 +36,4 @@ alias oc 'opencode'
 complete -c oc -e
 alias wr 'wrangler'
 alias lc 'localcode'
-alias howdy 'sh $HOME/.config/fetch.sh'
 alias pray 'bun install'
