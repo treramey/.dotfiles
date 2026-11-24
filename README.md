@@ -39,6 +39,10 @@ excluded by `home/.stow-local-ignore` and Git ignore rules.
 
 ## Automatic Teams recording
 
+The systemd user unit is managed locally, not installed by Stow. On a new
+machine, provide a user unit named `teams-meeting-autorecord.service` that runs
+`/usr/bin/python %h/.local/bin/teams-meeting-autorecord.py`.
+
 `teams-meeting-autorecord.service` records calls in Teams for Linux's selected
 account using its local D-Bus call status. Set `dbusControl.enabled` to `true`
 in your local `~/.config/teams-for-linux/config.json`, restart Teams, then
