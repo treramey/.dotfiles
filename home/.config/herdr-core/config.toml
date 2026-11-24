@@ -1,2 +1,0 @@
-# 50 MiB, matching Herdr 1's 52428800-byte scrollback limit.
-history_mb = 50

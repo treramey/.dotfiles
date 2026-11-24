@@ -2,7 +2,7 @@
 
 Migrated from `~/.config/herdr/config.toml` to Herdr app 0.1.6 and core 0.1.13.
 The old config and plugins remain unchanged. New files live in the dotfiles
-repository under `home/.config/herdr-app/` and `home/.config/herdr-core/`.
+repository under `home/.config/herdr-app/`. Herdr Core uses its defaults.
 Only owned files are linked into the app home. Generated state stays outside Git.
 
 ## Active controls
@@ -76,8 +76,6 @@ See `mods/worktrunk/README.md` for requirements and limits.
 - The cloned layout keeps pane gaps, borders, and named headers. The sidebar
   starts at 269 logical pixels, with a 151 to 302 pixel resize range. These
   approximate the old 32-column width and 18 to 36 column limits.
-- Core `history_mb = 50` matches the old 52428800-byte scrollback limit.
-  It applies when core creates a terminal. Existing terminals were not restarted.
 - Agent priority sorting and unnamed new tabs already match shipped defaults.
 
 ## Not migrated
