@@ -64,8 +64,9 @@ including webcam capture and any configured actions or agent-generated chapters.
 
 Disable automatic recording with
 `systemctl --user disable --now teams-meeting-autorecord.service`. This also stops
-any recording owned by the watcher. Check failures in its journal. Run the safety
-checks with `/usr/bin/python -m unittest discover -s checks -v`.
+any recording owned by the watcher. Check failures in its journal.
+Run `/usr/bin/python -m unittest discover -s checks -v` to check the Pi launcher
+and Herdr theme helper. These checks do not exercise Teams recording.
 
 ### Private transcript uploads to adrive
 
