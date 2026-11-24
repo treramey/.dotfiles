@@ -1,4 +1,44 @@
 {
+  "mcpServers": {
+    "blender": {
+      "command": "/home/tmr/.local/share/blender-mcp/1.0.3/.venv/bin/blender-mcp",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "BLENDER_MCP_HOST": "127.0.0.1",
+        "BLENDER_MCP_PORT": "9876",
+        "BLENDER_PATH": "/usr/bin/blender"
+      },
+      "timeout": 360,
+      "exposure": "codemode",
+      "description": "Official Blender Lab MCP. Inspect the live Blender scene, query Python API and manual documentation, execute bpy Python, render views, and run background Blender scripts."
+    },
+    "freecad": {
+      "command": "/home/tmr/.local/share/freecad-mcp/0.1.28/.venv/bin/freecad-mcp",
+      "args": [
+        "--host",
+        "127.0.0.1",
+        "--only-text-feedback",
+        "--freecadcmd",
+        "/usr/bin/FreeCADCmd"
+      ],
+      "env": {
+        "FREECAD_MCP_TOKEN": "!cat /home/tmr/.local/state/freecad-mcp/token"
+      },
+      "timeout": 660,
+      "exposure": "codemode",
+      "description": "Inspect and edit live FreeCAD documents, execute FreeCAD Python, and run isolated headless CAD scripts."
+    },
+    "monarch": {
+      "url": "https://api.monarch.com/mcp",
+      "oauth": {
+        "scope": "mcp:read mcp:write"
+      },
+      "description": "Access Monarch financial accounts, transactions, budgets, investments, and net worth."
+    }
+  },
   "mcp": {
     "toolMode": "proxy",
     "startup": "lazy",
