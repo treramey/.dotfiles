@@ -36,7 +36,6 @@ before migration. Installed tools and their state are not deleted automatically.
 
 Credentials, generated palettes, dependency trees, and plugin output are
 excluded by `home/.stow-local-ignore` and Git ignore rules.
-Tmux installs TPM through its existing startup configuration.
 
 ## Automatic Teams recording
 
