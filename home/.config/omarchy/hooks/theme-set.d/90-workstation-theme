@@ -1,0 +1,7 @@
+#!/bin/bash
+# An offline WSL host must not prevent a local theme change.
+for host in WORKSTATION omaterm; do
+  "$HOME/.local/bin/omarchy-sync-workstation-theme" "$host" || {
+    echo "$host theme sync failed. Retry with omarchy-sync-workstation-theme $host when online." >&2
+  }
+done

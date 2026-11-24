@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Sync Omarchy terminal and shell colors to Herdr without storing palettes in Git."""
+
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import tomllib
+
+
+def rgb_color(value):
+    if not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+        raise ValueError(f"Herdr palette requires six-digit Omarchy RGB colors: {value!r}")
+    return value
+
+
+def mix_color(background, foreground, alpha):
+    if not isinstance(alpha, (float, int)) or not math.isfinite(alpha):
+        raise ValueError(f"Invalid Omarchy color alpha: {alpha!r}")
+    alpha = max(0, min(1, alpha))
+    channels = [
+        round(int(background[i:i + 2], 16) * (1 - alpha) + int(foreground[i:i + 2], 16) * alpha)
+        for i in (1, 3, 5)
+    ]
+    return "#" + "".join(f"{channel:02x}" for channel in channels)
+
+
+def contrast_ratio(first, second):
+    def luminance(color):
+        channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in channels]
+        return sum(v * weight for v, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def readable_ui_text(color, foreground, surfaces, minimum):
+    """Keep secondary text close to its original color while meeting contrast."""
+    for step in range(20):
+        candidate = color if step == 0 else mix_color(color, foreground, step / 20)
+        if all(contrast_ratio(candidate, surface) >= minimum for surface in surfaces):
+            return candidate
+    return foreground
+
+
+def build_herdr_theme(palette, shell):
+    """Map shell state fills to opaque Herdr colors, retaining terminal colors verbatim."""
+    background = rgb_color(palette["background"])
+    foreground = rgb_color(palette["foreground"])
+    accent = rgb_color(palette.get("accent", palette["color4"]))
+    roles = {
+        "background": background,
+        "foreground": foreground,
+        "text": foreground,
+        "accent": accent,
+        "urgent": rgb_color(palette["color1"]),
+        "muted": rgb_color(palette.get("muted", palette["color8"])),
+    }
+    values = {f"{section}.{key}": value for section, entries in shell.items()
+              if isinstance(entries, dict) for key, value in entries.items()}
+
+    def shell_color(token, seen=()):
+        # Like Omarchy's color-only consumers, use a gradient's first stop.
+        token = str(token).split()[0]
+        if token in roles:
+            return roles[token]
+        if token in values:
+            if token in seen:
+                raise ValueError(f"Cyclic Omarchy shell color: {token}")
+            return shell_color(values[token], (*seen, token))
+        match = re.fullmatch(r"(?:#|rgba?\()([0-9a-fA-F]{6})([0-9a-fA-F]{2})?\)?", token)
+        if not match:
+            raise ValueError(f"Unsupported Omarchy shell color: {token!r}")
+        color = "#" + match[1]
+        return mix_color(background, color, int(match[2], 16) / 255) if match[2] else color
+
+    def surface(section, fallback):
+        color = shell_color(values.get(f"{section}.background", fallback))
+        return mix_color(background, color, values.get(f"{section}.background-alpha", 1))
+
+    controls = shell.get("controls", shell.get("style", {}))
+
+    def state_color(state, part, alpha):
+        token = controls.get(f"{state}-{part}", controls.get(f"{state}-color", "foreground"))
+        return mix_color(background, shell_color(token), controls.get(f"{state}-{part}-alpha", alpha))
+
+    # Herdr otherwise substitutes its own near-black/white text and warm-grey
+    # chrome, even with a custom terminal palette. Own all shared UI roles here.
+    colors = {
+        "background": background,
+        "terminal_foreground": foreground,
+        "foreground": foreground,
+        "canvas": background,
+        "chrome": surface("bar", "background"),
+        "surface": background,
+        "popover": surface("popups", "background"),
+        "raised": state_color("normal", "fill", 0.04),
+        "hover": state_color("hover-cursor", "fill", 0.08),
+        "selected": state_color("selected", "fill", 0.18),
+        "border": state_color("normal", "border", 0.4),
+        "input": state_color("focus", "border", 0.25),
+        "ring": state_color("focus", "border", 0.25),
+        "accent": accent,
+        "accent_foreground": max((background, foreground), key=lambda color: contrast_ratio(accent, color)),
+        "solid": foreground,
+        "solid_foreground": background,
+        "working": rgb_color(palette["color3"]),
+        "blocked": roles["urgent"],
+        "done": rgb_color(palette["color4"]),
+        "idle": roles["muted"],
+        "unknown": roles["muted"],
+    }
+    # Omarchy's muted color may serve as a fill or ANSI black, not readable text.
+    # Herdr uses muted and dim for small labels, including on selected rows.
+    text_surfaces = [colors[role] for role in ("surface", "popover", "raised", "hover", "selected")]
+    colors["muted"] = readable_ui_text(roles["muted"], foreground, text_surfaces, 5.5)
+    colors["dim"] = readable_ui_text(mix_color(background, foreground, 0.60), foreground, text_surfaces, 4.5)
+    return {
+        "background": background,
+        "foreground": foreground,
+        "selection": rgb_color(palette["selection_background"]),
+        "cursor": rgb_color(palette["cursor"]),
+        "ansi": [rgb_color(palette[f"color{index}"]) for index in range(16)],
+        "colors": colors,
+    }
+
+
+def write_theme(destination, theme):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(theme, indent=2) + "\n"
+    if destination.exists() and destination.read_text() == content:
+        return
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=destination.parent, delete=False) as output:
+            temporary = Path(output.name)
+            output.write(content)
+        temporary.replace(destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def refresh_herdr_theme(app_home, theme):
+    binary = shutil.which("herdr-app")
+    if binary is None or not (app_home / "herdr-app.sock").exists():
+        return
+
+    def command(*args):
+        result = subprocess.run([binary, *args], capture_output=True, text=True, timeout=10)
+        if result.returncode:
+            raise RuntimeError(f"Herdr theme refresh failed: {result.stdout}{result.stderr}")
+        return result.stdout
+
+    if json.loads(command("status"))["layout"] not in ("personal", "main", "github-workspace"):
+        return
+    # Herdr 0.1.9 caches colors by resolved settings, not theme file contents.
+    # Pick an identical refresh theme and back to invalidate that cache,
+    # without a restart, a differently colored frame, or a terminal resize.
+    refresh = app_home / "themes/omarchy-terminal-refresh.json"
+    write_theme(refresh, theme)
+    command("do", "app.theme", "--name", "omarchy-terminal-refresh")
+    command("do", "app.theme", "--name", "omarchy-terminal")
+    # Keep the generated alias available: command acceptance can precede layout
+    # application, and Herdr remembers separate light/dark theme selections.
+
+
+def load_omarchy_palette(path):
+    """Resolve semantic-only palettes through Omarchy, preserving explicit terminal entries."""
+    palette = tomllib.loads(path.read_text())
+    required = {"background", "foreground", "cursor", "selection_background"}
+    required.update(f"color{i}" for i in range(16))
+    if not required.issubset(palette):
+        result = subprocess.run(
+            ["omarchy", "theme", "color", "--file", str(path), "--all"],
+            capture_output=True, text=True, timeout=10, check=True,
+        )
+        resolved = dict(line.split("\t", 1) for line in result.stdout.splitlines())
+        palette = {**resolved, **palette}
+    return palette
+
+
+def sync_herdr_palette():
+    state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state"))
+    current = state / "omarchy/current/theme"
+    palette = load_omarchy_palette(current / "colors.toml")
+    shell_path = current / "shell.toml"
+    shell = tomllib.loads(shell_path.read_text()) if shell_path.exists() else {}
+    theme = build_herdr_theme(palette, shell)
+    app_home = Path(os.environ.get("HERDR_APP_HOME", Path.home() / ".config/herdr-app"))
+    write_theme(app_home / "themes/omarchy-terminal.json", theme)
+    refresh_herdr_theme(app_home, theme)
+
+
+if __name__ == "__main__":
+    sync_herdr_palette()

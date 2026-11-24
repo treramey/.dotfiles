@@ -57,7 +57,8 @@ copy_mode = "prefix+y"
 # Pane resize mode.
 resize_mode = "prefix+shift+r"
 
-# Pane navigation is delegated to smart-splits.nvim plugin actions below.
+# Install with: herdr plugin install adriankarlen/smart-splits-backend-herdr --yes
+# Pane navigation is delegated to the smart-splits Herdr backend below.
 cycle_pane_next = "prefix+tab"
 cycle_pane_previous = "prefix+shift+tab"
 
@@ -75,25 +76,25 @@ navigate_pane_right = "l"
 [[keys.command]]
 key = "ctrl+h"
 type = "plugin_action"
-command = "smart-splits.nvim.left"
+command = "smart-splits-backend-herdr.left"
 description = "navigate left (vim/herdr)"
 
 [[keys.command]]
 key = "ctrl+j"
 type = "plugin_action"
-command = "smart-splits.nvim.down"
+command = "smart-splits-backend-herdr.down"
 description = "navigate down (vim/herdr)"
 
 [[keys.command]]
 key = "ctrl+k"
 type = "plugin_action"
-command = "smart-splits.nvim.up"
+command = "smart-splits-backend-herdr.up"
 description = "navigate up (vim/herdr)"
 
 [[keys.command]]
 key = "ctrl+l"
 type = "plugin_action"
-command = "smart-splits.nvim.right"
+command = "smart-splits-backend-herdr.right"
 description = "navigate right (vim/herdr)"
 
 # Search Herdr workspaces, configured sessions, and zoxide directories in Sesh.

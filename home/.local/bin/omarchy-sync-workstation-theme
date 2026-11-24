@@ -1,0 +1,16 @@
+#!/bin/bash
+# Sync only generated palettes. Remote application settings stay remote.
+set -euo pipefail
+host="${1:-WORKSTATION}"
+case "$host" in WORKSTATION|omaterm) ;; *) echo 'Expected WORKSTATION or omaterm' >&2; exit 2 ;; esac
+current="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current"
+ssh_opts=(-o ClearAllForwardings=yes -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=2)
+ssh "${ssh_opts[@]}" "$host" 'mkdir -p ~/.local/state/omarchy/current/theme ~/.pi/agent/themes ~/.cache'
+scp "${ssh_opts[@]}" "$current/theme/neovim.lua" "$host":.local/state/omarchy/current/theme/neovim.lua
+scp "${ssh_opts[@]}" "$current/theme/pi.json" "$host":.pi/agent/themes/omarchy-system.json
+# Write the watched name last, after the matching Neovim spec is available.
+ssh "${ssh_opts[@]}" "$host" 'cat > ~/.local/state/omarchy/current/theme.name' < "$current/theme.name"
+if [[ "$host" == omaterm ]]; then
+  ssh "${ssh_opts[@]}" "$host" 'cat > ~/.cache/nvim-theme-trigger' < "$current/theme.name"
+fi
+echo "Omarchy palettes synced to $host."

@@ -1,0 +1,10 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": false
+  },
+  "theme": "omarchy-terminal",
+  "font_size": 12,
+  "font": "MonoLisa Variable",
+  "ui_font": "CaskaydiaMono Nerd Font"
+}
