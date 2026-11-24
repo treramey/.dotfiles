@@ -1,4 +1,10 @@
 #!/bin/bash
-export MISE_MINIMUM_RELEASE_AGE=0
+# Meeting Recorder caps every file at 1 MiB, including caches and extension DBs.
+case "$PWD" in
+  "${XDG_RUNTIME_DIR:-/run/user/$UID}"/omarchy-meeting-recorder-agent-* | "${TMPDIR:-/tmp}"/omarchy-meeting-recorder-agent-*)
+    export NODE_DISABLE_COMPILE_CACHE=1
+    set -- --no-extensions --no-skills --no-prompt-templates --no-context-files "$@"
+    ;;
+esac
 mise use -g --quiet "npm:@earendil-works/pi-coding-agent" || exit 1
 exec mise x "npm:@earendil-works/pi-coding-agent" -- "pi" "$@"

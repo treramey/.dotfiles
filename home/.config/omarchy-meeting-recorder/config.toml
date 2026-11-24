@@ -1,0 +1,4 @@
+[[action]]
+name = "Upload transcript privately to adrive"
+command = '~/.local/bin/adrive put --private --name "${MEETING_DATE} ${MEETING_TITLE}.md" "$MEETING_TRANSCRIPT"'
+auto = true

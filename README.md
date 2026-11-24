@@ -37,3 +37,44 @@ before migration. Installed tools and their state are not deleted automatically.
 Credentials, generated palettes, dependency trees, and plugin output are
 excluded by `home/.stow-local-ignore` and Git ignore rules.
 Tmux installs TPM through its existing startup configuration.
+
+## Automatic Teams recording
+
+`teams-meeting-autorecord.service` records calls in Teams for Linux's selected
+account using its local D-Bus call status. After linking the dotfiles, restart
+Teams once, then enable the watcher:
+
+```sh
+systemctl --user enable --now teams-meeting-autorecord.service
+journalctl --user -u teams-meeting-autorecord.service -f
+```
+
+The recorder opens in a fresh compact window. The bar widget shows its status.
+Recording stops after Teams has been disconnected for five seconds, then the
+recorder transcribes normally into `~/Documents/Meetings`. A new call can record
+while the previous meeting transcribes. Use a floating Meeting Recorder window
+rule in Hyprland so compact mode can shrink the window.
+
+Manual recordings are left alone. Pause stays paused. Manually stopping an
+automatic recording prevents another start during that call. Keep its generated
+title until the recording finishes; renaming it relinquishes automatic control.
+This is local microphone and computer-audio capture, not Teams cloud recording.
+It does not notify other participants. Normal recorder settings still apply,
+including webcam capture and any configured actions or agent-generated chapters.
+
+Disable automatic recording with
+`systemctl --user disable --now teams-meeting-autorecord.service`. This also stops
+any recording owned by the watcher. Check failures in its journal. Run the safety
+checks with `/usr/bin/python -m unittest discover -s checks -v`.
+
+### Private transcript uploads to adrive
+
+The recorder's `config.toml` enables the automatic action
+`Upload transcript privately to adrive`. It uploads only `transcript.md` through
+`~/.local/bin/adrive`, using the meeting date and title as its name. The CLI must
+already be logged in. Audio and video stay local.
+
+Uploads run after transcription and chapters finish, including imports and
+**Transcribe again**. Each run creates a new private file. Failures appear in the
+recorder; retry from its **Actions** menu. Set `auto = false` in
+`home/.config/omarchy-meeting-recorder/config.toml` to make uploads manual.
