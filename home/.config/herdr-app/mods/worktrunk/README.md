@@ -147,9 +147,8 @@ To restore the old shortcut, set `layout:personal`'s `ctrl-w` to `terminal`
 for shell word deletion, or restore the former `personal-keys.worktree` handler
 and binding for terminal-based `wt switch`.
 
-Checks:
+Validate the mod:
 
 ```sh
-node --test ~/.config/herdr-app/mods/worktrunk/*.test.mjs
 herdr-app check ~/.config/herdr-app/mods/worktrunk
 ```
