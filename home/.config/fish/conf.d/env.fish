@@ -26,19 +26,8 @@ if test -S "$HOME/.bitwarden-ssh-agent.sock"
 else if set -q XDG_RUNTIME_DIR; and test -S "$XDG_RUNTIME_DIR/ssh-agent.socket"
     set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
 end
-# Keep already-running tmux servers pointed at the current SSH agent.
-if status is-interactive; and command -q tmux
-    if set -q SSH_AUTH_SOCK
-        tmux set-environment -g SSH_AUTH_SOCK "$SSH_AUTH_SOCK" >/dev/null 2>&1
-        tmux set-environment -gu SSH_AGENT_PID >/dev/null 2>&1
-    end
-    if set -q PI_TMUX_IMAGE_PROTOCOL
-        tmux set-environment -g PI_TMUX_IMAGE_PROTOCOL "$PI_TMUX_IMAGE_PROTOCOL" >/dev/null 2>&1
-    end
-end
 
 set -gx EZA_CONFIG_DIR "$HOME/.config/eza"
-set -gx EDITOR nvim
 
 # .NET / Azure DevOps
 set -gx ARTIFACTS_CREDENTIALPROVIDER_SESSIONTOKENCACHE_ENABLED true

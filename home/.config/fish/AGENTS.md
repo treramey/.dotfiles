@@ -60,8 +60,6 @@ fish/
 | `pn` | pnpm |
 | `oc` | opencode |
 | `wr` | wrangler |
-| `lc` | localcode (dev opencode) |
-| `ks` | tmux kill-server |
 | `pbc`/`pbp` | Wayland clipboard via wl-copy and wl-paste |
 
 ## GIT ABBREVIATIONS
@@ -89,7 +87,7 @@ fish/
 | `uuid`/`ulid` | Generate IDs |
 | `timer <duration>` | Countdown with notification (5s, 10m, 1h) |
 | `notify <msg>` | Desktop notification |
-| `scratch` | Temp file in editor |
+| `scratch` | Open an unnamed Neovim scratch buffer |
 | `tempd` | cd into new temp directory |
 | `trash <file>` | Move files to `$XDG_DATA_HOME/Trash/files`, defaulting to `~/.local/share/Trash/files` |
 | `httpstatus <code>` | HTTP status lookup (supports wildcards) |

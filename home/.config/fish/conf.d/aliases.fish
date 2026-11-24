@@ -1,6 +1,6 @@
 # editor
 alias v 'nvim'
-alias code 'nvim'
+alias code 'vim'
 alias lkjh 'nvim'
 alias vimdiff 'nvim -d'
 alias scratch 'nvim -c "setlocal buftype=nofile"'
@@ -24,16 +24,12 @@ alias lt 'eza --icons=auto --tree --color=always'
 alias g 'git'
 alias lg 'lazygit'
 
-# tmux
-alias ks 'tmux kill-server'
-
 # tools
 alias grep 'grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox}'
 alias pbc 'wl-copy'
-alias pbp 'wl-paste'
+alias pbp 'wl-paste --no-newline'
 alias pn 'pnpm'
 alias oc 'opencode'
 complete -c oc -e
 alias wr 'wrangler'
-alias lc 'localcode'
 alias pray 'bun install'

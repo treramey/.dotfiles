@@ -7,9 +7,6 @@ set -gx EDITOR 'nvim'
 # Set neovim as the program to open manpages
 set -gx MANPAGER 'nvim +Man!'
 
-# Add dotfiles directory to PATH for 'dot' command
-fish_add_path ~/.dotfiles
-
 # Omarchy already installs Mise's interactive hooks. Refresh its environment
 # after later vendor snippets reorder PATH, without reinstalling those hooks.
 if functions -q __mise_env_eval
