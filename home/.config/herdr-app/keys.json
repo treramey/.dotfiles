@@ -108,7 +108,7 @@
     "ctrl-v": "terminal.paste"
   },
   "layout:github-workspace": {
-    "ctrl-space g": "personal-keys.lazygit",
+    "ctrl-space g": "lazygit-dialog.open",
     "ctrl-space w": "personal-keys.open_worktrunk"
   },
   "layout:personal": {
@@ -124,7 +124,7 @@
     "ctrl-space h": "personal-keys.split_down",
     "ctrl-space tab": "personal-keys.cycle_next",
     "ctrl-space shift-tab": "personal-keys.cycle_prev",
-    "ctrl-space g": "personal-keys.lazygit",
+    "ctrl-space g": "lazygit-dialog.open",
     "ctrl-space n": "personal-keys.filmplanner_dev",
     "ctrl-space l": "personal-keys.last_space",
     "ctrl-w": "personal-keys.open_worktrunk",
@@ -137,5 +137,38 @@
     "ctrl-space alt-7": "personal-keys.agent_7",
     "ctrl-space alt-8": "personal-keys.agent_8",
     "ctrl-space alt-9": "personal-keys.agent_9"
+  },
+  "layout:2code": {
+    "ctrl-m": "2code.machines",
+    "ctrl-f": "2code.sesh",
+    "ctrl-space t": "2code.sesh",
+    "ctrl-space g": "lazygit-dialog.open",
+    "cmd-t": "2code.newTerminal",
+    "ctrl-shift-t": "2code.newTerminal",
+    "cmd-e": {
+      "command": "layout.toggle",
+      "args": {
+        "id": "panel"
+      }
+    },
+    "ctrl-shift-e": {
+      "command": "layout.toggle",
+      "args": {
+        "id": "panel"
+      }
+    },
+    "shift-enter": "send:\n",
+    "alt-left": "send:\u001bb",
+    "alt-right": "send:\u001bf",
+    "cmd-g": "2code.diff",
+    "ctrl-shift-g": "2code.diff",
+    "cmd-shift-e": "2code.focusSidebar",
+    "ctrl-shift-j": "2code.focusSidebar",
+    "cmd-k": "2code.find",
+    "ctrl-shift-k": "2code.find"
+  },
+  "mod:2code": {
+    "cmd-s": "2code.save",
+    "ctrl-s": "2code.save"
   }
 }

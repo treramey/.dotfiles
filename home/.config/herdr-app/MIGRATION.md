@@ -21,7 +21,7 @@ The app's shipped shortcuts remain available too. Use `prefix+?` for help.
   terminal programs. The port lives in `~/Work/herdr-plugin-sesh-fork/desktop/`,
   linked as `~/.config/herdr-app/mods/sesh`. Its helper is
   `~/.local/bin/herdr-sesh-desktop`. See the port's README for rebuild steps
-  and limits. Pane layouts and previews are not ported.
+  and limits. Configured pane layouts are not ported.
 - Tabs: `c` creates one without a name prompt. `p` and `Right` move between tabs.
   `1` through `9` select a tab. `Shift+,` renames it. `Shift+X` closes it.
 - Panes: `v` splits right, `h` splits down, `x` closes, and `m` zooms.
@@ -29,12 +29,19 @@ The app's shipped shortcuts remain available too. Use `prefix+?` for help.
   `Ctrl+H/J/K/L` focus the pane to the left/down/up/right in every layout.
 - `Alt+1` through `Alt+9` after the prefix focus agents in model order.
   That order can differ from the sidebar's priority order.
-- `g` opens lazygit in its own full-size tab. `l` returns to the previous app space,
-  not the last Sesh session. `b` toggles the sidebar. `,` opens settings.
+- In `2code`, `personal`, and `github-workspace`, `prefix+g` opens interactive
+  lazygit in a centered dialog without changing tabs or panes. It uses the
+  focused terminal's working directory and machine, or the space's folder
+  when no terminal is focused. The target machine needs Git and lazygit on
+  its PATH. Press `q` in lazygit or click **Close**. Pressing the shortcut
+  again leaves the open dialog alone. In `2code`, `Ctrl+Shift+G` still opens
+  the diff viewer.
+- `l` returns to the previous app space, not the last Sesh session. `b` toggles
+  the sidebar. `,` opens settings.
 - `d` and `q` close the window. Core terminals keep running.
 
 The `personal` layout contains a zero-height `personal-keys` mod for Fish
-launches, pane cycling, agent selection, lazygit, and previous-space navigation.
+launches, pane cycling, agent selection, and previous-space navigation.
 Those helpers only run in this layout. New local terminals created by these
 shortcuts start Fish as a login shell. Remote tabs and splits use the remote
 machine's default shell. Mouse buttons and shipped creation shortcuts still
@@ -46,6 +53,17 @@ prompt use a serialized open-once hotkey handler. Repeated shortcuts leave the
 existing interface and its input untouched, even when another overlay is above
 it. Closing it permits the shortcut to open it again. This guards our hotkeys,
 not direct `mod.open` commands or shipped layouts.
+
+In `2code`, `Ctrl+F` opens a machine-scoped adaptation of the
+[Sesh picker](https://github.com/fullerzz/herdr-plugin-sesh). Type a name
+or path, inspect the highlighted result in the preview, and press Enter to
+switch to an existing space or open the selected directory or session.
+`Ctrl+M` switches machines without mixing their results. To test the installed
+picker, focus a local space in 2code and run `bash checks/herdr-2code-sesh.sh`.
+The check creates and removes its own temporary directory and space.
+To check the sidebar as well, run `bash checks/herdr-sidebar.sh /absolute/path 'visible text'`
+with an existing local workspace or a zoxide directory. It checks the sidebar
+on selection, before waiting for Git discovery, and restores the previous focus.
 
 `Ctrl+W` opens the native Worktrunk picker in the personal layout. It lists
 `wt list` results for the focused repository on its machine. Both Enter and

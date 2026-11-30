@@ -168,6 +168,16 @@
           }
         },
         {
+          "id": "lazygit-keybinding",
+          "type": "block",
+          "size": {
+            "px": 0
+          },
+          "content": {
+            "mod": "lazygit-dialog"
+          }
+        },
+        {
           "id": "personal-keybindings",
           "type": "block",
           "size": {
